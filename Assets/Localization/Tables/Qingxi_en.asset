@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1123016704
-    m_Localized: Qingxi Field Notes
+    m_Localized: "Clearbrook:\nA Riverkeeper's Journal"
     m_Metadata:
       m_Items: []
   - m_Id: 1123016705
@@ -294,21 +294,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1123016768
-    m_Localized: Qingxi Town
+    m_Localized: Clearbrook Town
     m_Metadata:
       m_Items: []
   - m_Id: 1123016769
-    m_Localized: "Qingxi Town \xB7 The river flows south"
+    m_Localized: "Clearbrook Town \xB7 The river flows south"
     m_Metadata:
       m_Items: []
   - m_Id: 1123016770
-    m_Localized: The river in Qingxi Town is becoming polluted. As the environmental
+    m_Localized: The river in Clearbrook Town is becoming polluted. As the environmental
       officer, use your 3 action points to identify the main source.
     m_Metadata:
       m_Items: []
   - m_Id: 1123016771
     m_Localized: You identified the main pollution source. Cleanup is progressing
-      well, and Qingxi's river is gradually running clear again.
+      well, and Clearbrook's river is gradually running clear again.
     m_Metadata:
       m_Items: []
   - m_Id: 1123016772
@@ -427,15 +427,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1123016797
-    m_Localized: Qingxi Reservoir
+    m_Localized: Clearbrook Reservoir
     m_Metadata:
       m_Items: []
   - m_Id: 1123016798
-    m_Localized: "Qingxi Reservoir \xB7 A tributary enters from the west"
+    m_Localized: "Clearbrook Reservoir \xB7 A tributary enters from the west"
     m_Metadata:
       m_Items: []
   - m_Id: 1123016799
-    m_Localized: Qingxi Reservoir supplies the town's drinking water, but its surface
+    m_Localized: Clearbrook Reservoir supplies the town's drinking water, but its surface
       has recently turned green. As the environmental officer, use your 3 action
       points to identify the main cause of the algal bloom.
     m_Metadata:
@@ -562,15 +562,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1123016826
-    m_Localized: Qingxi Mountain Creek
+    m_Localized: Clearbrook Mountain Creek
     m_Metadata:
       m_Items: []
   - m_Id: 1123016827
-    m_Localized: "Qingxi Mountain Creek \xB7 Check the eastern hillside inflow"
+    m_Localized: "Clearbrook Mountain Creek \xB7 Check the eastern hillside inflow"
     m_Metadata:
       m_Items: []
   - m_Id: 1123016828
-    m_Localized: Qingxi's upper mountain creek has suddenly turned rusty yellow,
+    m_Localized: Clearbrook's upper mountain creek has suddenly turned rusty yellow,
       making the downstream irrigation water unusable. As the environmental officer,
       use your 3 action points to identify the main cause.
     m_Metadata:

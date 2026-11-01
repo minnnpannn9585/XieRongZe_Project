@@ -76,7 +76,7 @@ namespace Qingxi.Editor
             if (panoramaKey != null)
             {
                 // The portrait occupies the menu's open left half, preserving the illustration's aspect ratio.
-                Artwork(root.transform, "Qingxi Panorama · 清溪全景插画", panoramaKey, new Vector2(-4.9f, 0f), new Vector2(9.8f, 12.25f), -1000, false);
+                Artwork(root.transform, "Clearbrook Panorama · 清溪全景插画", panoramaKey, new Vector2(-4.9f, 0f), new Vector2(9.8f, 12.25f), -1000, false);
             }
             else
             {
@@ -104,12 +104,12 @@ namespace Qingxi.Editor
             illustrationMaterial = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
             if (illustrationMaterial == null)
             {
-                Shader shader = Shader.Find("Qingxi/Flat Illustration");
+                Shader shader = Shader.Find("Clearbrook/Flat Illustration");
                 if (shader == null) throw new InvalidOperationException("Missing sprite shader.");
                 illustrationMaterial = new Material(shader);
                 AssetDatabase.CreateAsset(illustrationMaterial, materialPath);
             }
-            else illustrationMaterial.shader = Shader.Find("Qingxi/Flat Illustration");
+            else illustrationMaterial.shader = Shader.Find("Clearbrook/Flat Illustration");
             illustrationMaterial.SetFloat("_Flatness", 1f);
             illustrationMaterial.SetFloat("_PaletteSmoothness", 2f);
             EditorUtility.SetDirty(illustrationMaterial);

@@ -81,7 +81,7 @@ namespace Qingxi.Editor
                 Require(graphic.GetComponent<CanvasRenderer>()!=null,"UI artwork has no CanvasRenderer: "+graphic.name);
             var art=board.GetComponentsInChildren<Image>(true).First(x=>x.name=="SourceIllustration");
             Require(art.sprite!=null && AssetDatabase.Contains(art.sprite),"Cleanup art is not persistent");
-            Require(art.material.shader.name=="Qingxi/Flat Cleanup UI","Cleanup artwork lost its flat palette");
+            Require(art.material.shader.name=="Clearbrook/Flat Cleanup UI","Cleanup artwork lost its flat palette");
         }
 
         public static bool Advance(QingxiGame game,int chapter)

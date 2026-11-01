@@ -1,4 +1,4 @@
-Shader "Qingxi/Flat Illustration"
+Shader "Clearbrook/Flat Illustration"
 {
     Properties
     {
@@ -26,11 +26,11 @@ Shader "Qingxi/Flat Illustration"
         Cull Off
         ZWrite Off
 
-        // An untagged unlit pass follows URP's own Sprite-Unlit-Default shader.
-        // It is accepted by the 2D renderer without participating in 2D lighting.
+        // Use the 2D renderer's unlit sprite pass.
         Pass
         {
             Name "FlatIllustrationUnlit"
+            Tags { "LightMode" = "Universal2D" }
 
             HLSLPROGRAM
             #pragma vertex FlatIllustrationVertex
@@ -39,24 +39,29 @@ Shader "Qingxi/Flat Illustration"
             #pragma multi_compile _ SKINNED_SPRITE
             #pragma multi_compile _ ETC1_EXTERNAL_ALPHA
 
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 
             struct Attributes
             {
-                COMMON_2D_INPUTS
+                float3 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
                 half4 color : COLOR;
                 UNITY_SKINNED_VERTEX_INPUTS
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
             {
-                COMMON_2D_OUTPUTS
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
                 half4 color : COLOR;
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
-
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
             TEXTURE2D(_AlphaTex);
             SAMPLER(sampler_AlphaTex);
             float4 _MainTex_TexelSize;
@@ -159,12 +164,15 @@ Shader "Qingxi/Flat Illustration"
 
             Varyings FlatIllustrationVertex(Attributes input)
             {
+                Varyings output = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 UNITY_SKINNED_VERTEX_COMPUTE(input);
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
 
-                Varyings output = CommonUnlitVertex(input);
+                output.positionCS = TransformObjectToHClip(input.positionOS);
+                output.uv = input.uv;
                 // Use URP's sprite instance tint exactly once, as its built-in shader does.
                 output.color = input.color * _Color * unity_SpriteColor;
                 return output;

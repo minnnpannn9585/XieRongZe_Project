@@ -23,7 +23,7 @@ namespace Qingxi.Editor
         const string PrefabPath = "Assets/Prefabs/World/Player.prefab";
         public const float FramesPerSecond = 10f;
 
-        [MenuItem("Qingxi/Player/Import Four Frame Walk Animation")]
+        [MenuItem("Clearbrook/Player/Import Four Frame Walk Animation")]
         public static void ImportAndApply()
         {
             ImportSprites();

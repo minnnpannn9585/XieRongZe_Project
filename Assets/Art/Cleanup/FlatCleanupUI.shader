@@ -1,4 +1,4 @@
-Shader "Qingxi/Flat Cleanup UI"
+Shader "Clearbrook/Flat Cleanup UI"
 {
     Properties
     {

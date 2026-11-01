@@ -1,10 +1,18 @@
 # 清溪治理手记
 
+英文名：**Clearbrook: A Riverkeeper's Journal**。英文界面中的「清溪」统一译为 **Clearbrook**，包括 Clearbrook Town、Clearbrook Reservoir 和 Clearbrook Mountain Creek；中文界面沿用原名。
+
 俯视角环保调查游戏：走访现场、收集证据，在 3 点调查权限内判断污染源。
 
 ## 打开与运行
 
-使用 **Unity 6000.3.18f1** 打开项目，从 `Assets/Scenes/MainMenu.unity` 开始 Play。Build Settings 已按菜单、河镇、水库、山溪排序。
+使用 **Unity 6000.0.68f1** 打开项目，从 `Assets/Scenes/MainMenu.unity` 开始 Play。Build Settings 已按菜单、河镇、水库、山溪排序。
+
+依赖已按此编辑器版本适配：URP 17.0.4、2D Animation 10.2.2、Aseprite 1.1.10、PSD Importer 9.1.1、SpriteShape 10.0.7、Tilemap Extras 4.1.0。移除了仅适用于较新编辑器的 2D Tooling 和 Adaptive Performance 内置模块引用；插画 Shader 使用 URP 17.0 支持的顶点接口，URP 全局设置也已清理较新版本遗留的缺失类型引用。
+
+请同时保留 `Packages/manifest.json`、`Packages/packages-lock.json` 与 `ProjectSettings/ProjectVersion.txt`，避免只切换编辑器却沿用 6000.3 的 2D 包。首次打开请等待 Package Manager 解析及脚本编译完成。
+
+URP 配置的序列化版本也已对齐 17.0.4：管线资产为 12、全局设置为 8，避免从较新编辑器降级后预览正常但 Windows 构建被版本检查阻止。
 
 - `MainMenu.unity`：插画封面、三关选择、解锁与继续调查。
 - `RiverTown.unity`：河流、养殖场、鱼塘、回收站、居民社区。
@@ -40,7 +48,7 @@
 
 桥梁使用纯色矢量木板、栏杆和立柱，与现有插画配色一致。三种桥梁/栈道的预制体在 `Assets/Prefabs/World`，网格和材质在 `Assets/Art/Bridges`。水域和栏杆使用无摩擦、无弹性的 2D 物理材质，方便沿岸或栏杆滑动。
 
-移动桥梁或水域插画后，执行 `Qingxi / Water / Rebake Collision in Current Scene`，按当前桥位重新烘焙碰撞，再保存场景。该工具保留桥位，同时检查调查入口及桥梁两端的可达性。`Qingxi / Water / Update Water and Bridges` 则恢复三关默认水域与桥梁布局，保留其余物体和界面。
+移动桥梁或水域插画后，执行 `Clearbrook / Water / Rebake Collision in Current Scene`，按当前桥位重新烘焙碰撞，再保存场景。该工具保留桥位，同时检查调查入口及桥梁两端的可达性。`Clearbrook / Water / Update Water and Bridges` 则恢复三关默认水域与桥梁布局，保留其余物体和界面。
 
 场景验证使用略大于角色半径的 0.34 单位净空检查，从出生点搜索到每个实际入口，并对搜索路径做连续圆形扫掠；还通过真实 Rigidbody2D 模拟检查岸边阻挡、桥梁双向通过和护栏阻挡。水域阻挡允许玩家在木桥或栈道上跨越水面。
 
@@ -54,13 +62,13 @@
 
 玩家根物体的 `PlayerWalkAnimation` 根据真实位移和碰撞后的速度设置 `IsWalking`，并按实际速度调节 `MoveSpeed`。停下、被水面/护栏挡住或调查面板锁定移动时回到待机；左右移动镜像角色，上下移动保持最近的左右朝向。
 
-玩家 Prefab 和三关场景已绑定动画。需要重新导入图集或更新预制体时，执行 `Qingxi / Player / Import Four Frame Walk Animation`；全量场景重建也会接入现有 Animator。验证包含四帧真实播放、移动/停下、左右朝向以及视觉位置与比例稳定性。
+玩家 Prefab 和三关场景已绑定动画。需要重新导入图集或更新预制体时，执行 `Clearbrook / Player / Import Four Frame Walk Animation`；全量场景重建也会接入现有 Animator。验证包含四帧真实播放、移动/停下、左右朝向以及视觉位置与比例稳定性。
 
 ## 插画素材
 
 `Assets/Art/Illustrations` 包含用内置 imagegen 绘制的 4 张图、24 个 Sprite：15 处调查地标、调查员、4 类植被岩石、3 张地貌图和菜单全景。
 
-材质 `IllustrationUnlit.mat` 使用 `Qingxi/Flat Illustration`，把原图轻微色调变化统一为有限调色板中的纯色块。`Flatness = 1` 为纯色表现，设为 0 可查看原画；`Palette Smoothness` 控制选色前的细噪点平滑。SpriteRenderer 可直接更换图案。
+材质 `IllustrationUnlit.mat` 使用 `Clearbrook/Flat Illustration`，把原图轻微色调变化统一为有限调色板中的纯色块。`Flatness = 1` 为纯色表现，设为 0 可查看原画；`Palette Smoothness` 控制选色前的细噪点平滑。SpriteRenderer 可直接更换图案。
 
 `illustration_manifest.json` 保存完整生成提示词、尺寸与切片坐标。图集分隔并非严格等宽，使用 `QingxiArtImporter` 的已校准切片；导入器不会修改源 PNG。背景是地貌插画，建筑与角色是独立可移动物体。
 
@@ -72,9 +80,11 @@
 
 `Assets/Localization` 包含 Localization Settings、`zh-Hans` / `en` Locale 和 `Qingxi` String Table Collection。界面、三关任务、地点名称、全部线索、笔记、结论选项及成功/失败反馈都有英文翻译。固定界面文字通过物体上的 `QingxiLocalizedText` 组件绑定 Unity `LocalizedString`；动态文本从同一套官方 String Tables 读取，由 `QingxiLocaleController` 在初始化与语言切换后刷新。
 
-中文原文作为 String Table 的条目键，关卡定义和存档继续保留固定中文标识。`Translations.json` 保存中英对照，`Qingxi / Localization / Import Bilingual String Tables` 可重新导入（会覆盖同键的表内翻译）。日常也可在 Unity 的 Localization Tables 窗口直接编辑表；如需保留到后续重新导入，请同时更新 JSON。含 `{0}` 等占位符的条目需在两种语言中保留相同占位符。
+中文原文作为 String Table 的条目键，关卡定义和存档继续保留固定中文标识。`Translations.json` 保存中英对照，`Clearbrook / Localization / Import Bilingual String Tables` 可重新导入（会覆盖同键的表内翻译）。日常也可在 Unity 的 Localization Tables 窗口直接编辑表；如需保留到后续重新导入，请同时更新 JSON。含 `{0}` 等占位符的条目需在两种语言中保留相同占位符。
 
-`Qingxi / Localization / Configure Authored Scenes` 为已有四个场景补齐本地化组件与下拉菜单，不重建地图。全量场景重建也会保留双语功能。Addressables 已配置为随 Player Build 自动构建，导出游戏时会一起打包语言资源。
+Unity 的工具菜单与 Shader 菜单使用 `Clearbrook`，验证构建输出为 `Builds/LocalizationSmoke/Clearbrook.exe`。`Qingxi` 命名空间、脚本和资源路径、本地化表 ID、`Qingxi.*` 存档键，以及 Player Settings 中的原项目存储标识保持稳定，以兼容已有场景绑定与进度。
+
+`Clearbrook / Localization / Configure Authored Scenes` 为已有四个场景补齐本地化组件与下拉菜单，不重建地图。全量场景重建也会保留双语功能。Addressables 已配置为随 Player Build 自动构建，导出游戏时会一起打包语言资源。
 
 ## 操作与存档
 
@@ -100,20 +110,20 @@
 
 只有三个缺口全部拼好（第二关为四段管道均安装且方向正确）并确认后，才播放简短水流控制/收集动画，记录通关并解锁下一关。反馈说明污染源已控制、后续仍需处理，不表现为水体瞬间恢复。
 
-三关 `GameFlow/Canvas/Cleanup` 下的插画、材料、安装位置、固定管道、按钮和水流均是保存的可编辑场景物体，运行时不创建界面或设备。`CleanupShape` 的纯色矢量图形用于拼图轮廓，`CleanupPuzzle` 保存各关形状与旧存档迁移规则。`Qingxi / Install or Update Treatment Minigames` 更新这三个面板；`Qingxi / Update Shape Matching Puzzles (First and Third)` 只更新第一、三关，保留第二关及已有地图、桥梁、玩家与其他 UI。全量场景重建也会接入治理面板。
+三关 `GameFlow/Canvas/Cleanup` 下的插画、材料、安装位置、固定管道、按钮和水流均是保存的可编辑场景物体，运行时不创建界面或设备。`CleanupShape` 的纯色矢量图形用于拼图轮廓，`CleanupPuzzle` 保存各关形状与旧存档迁移规则。`Clearbrook / Install or Update Treatment Minigames` 更新这三个面板；`Clearbrook / Update Shape Matching Puzzles (First and Third)` 只更新第一、三关，保留第二关及已有地图、桥梁、玩家与其他 UI。全量场景重建也会接入治理面板。
 
 最终插画是 `Assets/Art/Cleanup/*_simple.png`，由内置 imagegen 生成。按简化要求去掉建筑、植被与装饰细节，以排口、设备和水流为主体；`FlatCleanupUI.mat` 用固定八色色板消除渐变。`cleanup_manifest.json` 保存简化版与初稿的提示词。所有新增界面与反馈共用原生 Unity Localization 中英表。
 
 ## 编辑器工具与验证
 
-日常直接修改并保存场景即可。`Qingxi / Rebuild Authored Scenes` 是**显式重建工具，会覆盖四个场景与生成的 Prefab**；仅在需要按默认布局重新制作时使用。没有自动启动或导入时重建逻辑。
+日常直接修改并保存场景即可。`Clearbrook / Rebuild Authored Scenes` 是**显式重建工具，会覆盖四个场景与生成的 Prefab**；仅在需要按默认布局重新制作时使用。没有自动启动或导入时重建逻辑。
 
-`Qingxi / Import Illustration Sprites` 更新图集切片并保留同名 Sprite ID。`Qingxi / Validate Authored Scenes` 检查持久化引用、唯一镜头/事件系统、按钮动作、Prefab 及五个调查入口的可达性。
+`Clearbrook / Import Illustration Sprites` 更新图集切片并保留同名 Sprite ID。`Clearbrook / Validate Authored Scenes` 检查持久化引用、唯一镜头/事件系统、按钮动作、Prefab 及五个调查入口的可达性。
 
 完整批处理验证（先关闭目标项目实例，或使用隔离项目副本）：
 
 ```powershell
-& 'C:/Program Files/Unity/Hub/Editor/6000.3.18f1/Editor/Unity.exe' `
+& 'C:/Program Files/Unity/Hub/Editor/6000.0.68f1/Editor/Unity.exe' `
   -batchmode -projectPath '<项目绝对路径>' `
   -executeMethod Qingxi.Editor.PolishChecks.Run `
   -logFile '<项目绝对路径>/Logs/polish-checks.log'

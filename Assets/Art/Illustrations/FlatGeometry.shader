@@ -1,4 +1,4 @@
-Shader "Qingxi/Flat Geometry"
+Shader "Clearbrook/Flat Geometry"
 {
     SubShader
     {

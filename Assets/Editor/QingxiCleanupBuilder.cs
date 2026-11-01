@@ -9,7 +9,7 @@ namespace Qingxi.Editor
 {
     public static class QingxiCleanupBuilder
     {
-        [MenuItem("Qingxi/Update Shape Matching Puzzles (First and Third)")]
+        [MenuItem("Clearbrook/Update Shape Matching Puzzles (First and Third)")]
         public static void UpdatePuzzlesFromMenu()
         {
             if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -31,7 +31,7 @@ namespace Qingxi.Editor
             Install();
             QingxiLocalizationChecks.BuildPlayer();
         }
-        [MenuItem("Qingxi/Install or Update Treatment Minigames")]
+        [MenuItem("Clearbrook/Install or Update Treatment Minigames")]
         public static void FromMenu()
         {
             if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -50,7 +50,7 @@ namespace Qingxi.Editor
                 importer.SaveAndReimport();
             }
             QingxiLocalizationBuilder.ImportTables();
-            var shader=Shader.Find("Qingxi/Flat Cleanup UI");
+            var shader=Shader.Find("Clearbrook/Flat Cleanup UI");
             if(shader==null) throw new InvalidOperationException("Missing flat cleanup UI shader");
             const string materialPath="Assets/Art/Cleanup/FlatCleanupUI.mat";
             if(AssetDatabase.LoadAssetAtPath<Material>(materialPath)==null)

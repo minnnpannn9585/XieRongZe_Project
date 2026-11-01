@@ -17,7 +17,7 @@ namespace Qingxi.Editor
         const float CellSize = 0.08f;
         static readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
 
-        [MenuItem("Qingxi/Water/Update Water and Bridges")]
+        [MenuItem("Clearbrook/Water/Update Water and Bridges")]
         public static void UpdateFromMenu()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -47,7 +47,7 @@ namespace Qingxi.Editor
             }
         }
 
-        [MenuItem("Qingxi/Water/Rebake Collision in Current Scene")]
+        [MenuItem("Clearbrook/Water/Rebake Collision in Current Scene")]
         public static void RebakeCurrentCollision()
         {
             if (Application.isPlaying) throw new InvalidOperationException("Rebake collision outside Play Mode.");
@@ -339,7 +339,7 @@ namespace Qingxi.Editor
             var filter = go.AddComponent<MeshFilter>(); filter.sharedMesh = mesh;
             string materialPath = AssetFolder + "/BridgeFlat.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-            if (material == null) { material = new Material(Shader.Find("Qingxi/Flat Geometry")); AssetDatabase.CreateAsset(material, materialPath); }
+            if (material == null) { material = new Material(Shader.Find("Clearbrook/Flat Geometry")); AssetDatabase.CreateAsset(material, materialPath); }
             var renderer = go.AddComponent<MeshRenderer>(); renderer.sharedMaterial = material; renderer.sortingOrder = -700;
             string prefabFolder = "Assets/Prefabs/World";
             Directory.CreateDirectory(prefabFolder);

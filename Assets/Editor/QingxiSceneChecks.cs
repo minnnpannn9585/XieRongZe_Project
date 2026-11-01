@@ -12,7 +12,7 @@ namespace Qingxi.Editor
 {
     public static class QingxiSceneChecks
     {
-        [MenuItem("Qingxi/Validate Authored Scenes")]
+        [MenuItem("Clearbrook/Validate Authored Scenes")]
         public static void Validate()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

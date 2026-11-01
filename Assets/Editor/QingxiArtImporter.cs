@@ -20,7 +20,7 @@ namespace Qingxi.Editor
             "stone_quarry", "mine_entrance", "irrigation_fields", "player_investigator"
         };
 
-        [MenuItem("Qingxi/Import Illustration Sprites")]
+        [MenuItem("Clearbrook/Import Illustration Sprites")]
         public static void ImportAll()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);

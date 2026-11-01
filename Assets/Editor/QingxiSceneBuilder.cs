@@ -12,7 +12,7 @@ namespace Qingxi.Editor
     {
         public static readonly string[] SceneNames = { "MainMenu", "RiverTown", "Reservoir", "MountainCreek" };
 
-        [MenuItem("Qingxi/Rebuild Authored Scenes")]
+        [MenuItem("Clearbrook/Rebuild Authored Scenes")]
         public static void RebuildFromMenu()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

@@ -48,7 +48,7 @@ namespace Qingxi.Editor
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
-                locationPathName = "Builds/LocalizationSmoke/Qingxi.exe",
+                locationPathName = "Builds/LocalizationSmoke/Clearbrook.exe",
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None
             });
@@ -102,7 +102,7 @@ namespace Qingxi.Editor
             Require(controller.LanguageDropdown.value == (code == "en" ? 1 : 0), "Dropdown out of sync");
             Require(new PlayerPrefLocaleSelector { PlayerPreferenceKey = QingxiLocalization.PreferenceKey }
                 .GetStartupLocale(LocalizationSettings.AvailableLocales).Identifier.Code == code, "Saved locale does not restore at startup");
-            string expected = code == "en" ? "Qingxi Field Notes" : "清溪治理手记";
+            string expected = code == "en" ? "Clearbrook:\nA Riverkeeper's Journal" : "清溪治理手记";
             Require(game.GetComponentsInChildren<Text>().Any(t => t.text == expected), "Static menu did not update");
             if (code == "en")
             {

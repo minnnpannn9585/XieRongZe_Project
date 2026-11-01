@@ -21,7 +21,7 @@ namespace Qingxi.Editor
         [Serializable] public sealed class Translation { public string source; public string english; }
         [Serializable] public sealed class Catalog { public Translation[] entries; }
 
-        [MenuItem("Qingxi/Localization/Import Bilingual String Tables")]
+        [MenuItem("Clearbrook/Localization/Import Bilingual String Tables")]
         public static void ImportTables()
         {
             Directory.CreateDirectory(Folder + "/Locales");
@@ -83,7 +83,7 @@ namespace Qingxi.Editor
             Debug.Log("QINGXI LOCALIZATION: imported " + seen.Count + " Chinese/English entries into Unity String Tables.");
         }
 
-        [MenuItem("Qingxi/Localization/Configure Authored Scenes")]
+        [MenuItem("Clearbrook/Localization/Configure Authored Scenes")]
         public static void ConfigureFromMenu()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
