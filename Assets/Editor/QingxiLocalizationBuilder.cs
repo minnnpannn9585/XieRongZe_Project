@@ -37,7 +37,7 @@ namespace Qingxi.Editor
             LocalizationEditorSettings.ActiveLocalizationSettings = settings;
             settings.GetStartupLocaleSelectors().Clear();
             settings.GetStartupLocaleSelectors().Add(new PlayerPrefLocaleSelector { PlayerPreferenceKey = QingxiLocalization.PreferenceKey });
-            settings.GetStartupLocaleSelectors().Add(new SpecificLocaleSelector { LocaleId = new LocaleIdentifier("zh-Hans") });
+            settings.GetStartupLocaleSelectors().Add(new SpecificLocaleSelector { LocaleId = new LocaleIdentifier("en") });
             var locales = new List<Locale>();
             foreach (string code in QingxiLocalization.LocaleCodes)
             {

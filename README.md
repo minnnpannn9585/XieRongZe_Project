@@ -76,7 +76,9 @@ URP 配置的序列化版本也已对齐 17.0.4：管线资产为 12、全局设
 
 ## 中英双语
 
-使用 Unity 官方 **Localization 1.5.13**（`com.unity.localization`）。主菜单右上角的语言下拉菜单提供「简体中文」和「English」，选择后立即刷新文字。首次运行默认中文，后续通过 `Qingxi.Language` 保存并恢复选择；语言在场景间保持一致，不改变调查进度或已有存档。
+在编辑器中打开 `MainMenu.unity` 即可预览英文主菜单，包括标题、说明和三个关卡按钮，无需进入 Play 模式。
+
+使用 Unity 官方 **Localization 1.5.13**（`com.unity.localization`）。主菜单右上角的语言下拉菜单提供「简体中文」和「English」，选择后立即刷新文字。首次运行默认英语，后续通过 `Qingxi.Language` 保存并恢复选择。语言在场景间保持一致，不改变调查进度或已有存档。
 
 `Assets/Localization` 包含 Localization Settings、`zh-Hans` / `en` Locale 和 `Qingxi` String Table Collection。界面、三关任务、地点名称、全部线索、笔记、结论选项及成功/失败反馈都有英文翻译。固定界面文字通过物体上的 `QingxiLocalizedText` 组件绑定 Unity `LocalizedString`；动态文本从同一套官方 String Tables 读取，由 `QingxiLocaleController` 在初始化与语言切换后刷新。
 

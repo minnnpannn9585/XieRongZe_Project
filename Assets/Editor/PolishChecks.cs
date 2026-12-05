@@ -125,24 +125,21 @@ namespace Qingxi.Editor
                 if (step == 2 && !QingxiPlayerAnimationChecks.Advance(game)) return;
                 if ((step == 9 || step == 17 || step == 21) &&
                     !QingxiCleanupChecks.Advance(game, step == 9 ? 0 : step == 17 ? 1 : 2)) return;
-                if (step == 0 && languageStep < 5)
+                if (step == 0 && languageStep < 4)
                 {
                     var language = game.GetComponent<QingxiLocaleController>().LanguageDropdown;
                     switch (languageStep++)
                     {
                         case 0:
-                            QingxiLocalizationChecks.CheckLocale("zh-Hans", game);
-                            Capture("menu-zh"); language.Show(); break;
-                        case 1:
-                            Capture("language-dropdown");
-                            QingxiLocalizationChecks.ChooseEnglishFromOpenDropdown(game); break;
-                        case 2:
                             QingxiLocalizationChecks.CheckLocale("en", game);
                             Capture("menu-en"); language.value = 0; break;
-                        case 3:
+                        case 1:
                             QingxiLocalizationChecks.CheckLocale("zh-Hans", game);
-                            language.value = 1; break;
-                        case 4:
+                            Capture("menu-zh"); language.Show(); break;
+                        case 2:
+                            Capture("language-dropdown");
+                            QingxiLocalizationChecks.ChooseEnglishFromOpenDropdown(game); break;
+                        case 3:
                             QingxiLocalizationChecks.CheckLocale("en", game);
                             QingxiLocalizationChecks.CheckSaveAcrossLocales();
                             Debug.Log("LOCALIZATION CHECK: real dropdown selection / immediate bilingual refresh / saved startup locale / cross-language saves passed."); break;

@@ -100,8 +100,9 @@ namespace Qingxi
                 float top = 0.40f - i * 0.12f;
                 float bottom = top - 0.10f;
                 int index = i;
-                Button button = CreateButton(sheet.transform, "BtnLevel_" + index, "", Card, Paper, 26,
+                Button button = CreateButton(sheet.transform, "BtnLevel_" + index, "", Card, index == 0 ? Paper : Muted, 26,
                     new Vector2(0.08f, bottom), new Vector2(0.92f, top));
+                button.interactable = index == 0;
                 BindAction(button, QingxiUiAction.Action.EnterCase, index);
                 levelButtons[i] = new LevelButton
                 {
@@ -112,7 +113,6 @@ namespace Qingxi
                 };
             }
 
-            RefreshMenu();
             return root;
         }
 

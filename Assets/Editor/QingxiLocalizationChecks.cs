@@ -89,9 +89,25 @@ namespace Qingxi.Editor
             Require(dropdowns.Length == (isMenu ? 1 : 0), "Wrong language dropdown count");
             var table = (StringTable)LocalizationEditorSettings.GetStringTableCollection(QingxiLocalization.TableName).GetTable("en");
             foreach (var label in game.GetComponentsInChildren<QingxiLocalizedText>(true))
-                Require(table.GetEntry(label.StringReference.TableEntryReference.Key) != null, "Untranslated static UI: " + label.name);
+            {
+                var entry = table.GetEntry(label.StringReference.TableEntryReference.Key);
+                Require(entry != null, "Untranslated static UI: " + label.name);
+                if (isMenu)
+                    Require(label.GetComponent<Text>().text == entry.LocalizedValue, "Incorrect English menu preview: " + label.name);
+            }
             if (isMenu)
+            {
                 Require(dropdowns[0].options.Select(o => o.text).SequenceEqual(new[] { "简体中文", "English" }), "Wrong language choices");
+                Require(dropdowns[0].captionText.text == "English" && dropdowns[0].value == 1, "Incorrect preview language");
+                var buttons = game.GetComponentsInChildren<Button>(true);
+                for (int i = 0; i < QingxiCases.Count; i++)
+                {
+                    var button = buttons.Single(b => b.name == "BtnLevel_" + i);
+                    string format = table.GetEntry(i == 0 ? "第 {0} 关 · {1}" : "第 {0} 关 · {1} · 未解锁").LocalizedValue;
+                    string chapter = table.GetEntry(QingxiCases.Get(i).ChapterName).LocalizedValue;
+                    Require(button.GetComponentInChildren<Text>().text == string.Format(format, i + 1, chapter), "Incorrect case preview: " + button.name);
+                }
+            }
         }
 
         public static void CheckLocale(string code, QingxiGame game)
