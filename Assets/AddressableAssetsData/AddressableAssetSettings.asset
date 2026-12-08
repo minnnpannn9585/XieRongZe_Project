@@ -64,7 +64,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 49de0187dc6125145a4a86dc7c3e516a, type: 2}
   - {fileID: 11400000, guid: 43ae43aacec710045ab7b9f0d547dec1, type: 2}
   - {fileID: 11400000, guid: 31b43a4d773ebed44a45947b78b9ff76, type: 2}
-  - {fileID: 11400000, guid: 0fb8ab91810694c4cbbeee1f0c3a3fad, type: 2}
   - {fileID: 11400000, guid: 41dece686f9df3f4eb3e3508a100854f, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
@@ -106,7 +105,6 @@ MonoBehaviour:
     m_LabelNames:
     - default
     - Locale
-    - Locale-zh-Hans
     - Locale-en
     - Preload
   m_SchemaTemplates: []

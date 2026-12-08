@@ -29,7 +29,7 @@ namespace Qingxi.Editor
             new[] { new Vector2(0.55f, 0.15f), new Vector2(-7.35f, 2.85f), new Vector2(-2.45f, 4.85f), new Vector2(6.35f, 2.25f), new Vector2(-4.7f, -4.15f) }
         };
         static readonly Vector2[] Spawns = { new Vector2(4.55f, -6.05f), new Vector2(-3.6f, -6.2f), new Vector2(2.35f, -6.25f) };
-        static readonly Color[] Horizons = { new Color(0.73f, 0.78f, 0.56f), new Color(0.76f, 0.8f, 0.62f), new Color(0.66f, 0.7f, 0.5f) };
+        static readonly Color[] Horizons = { QingxiWorldPalette.Meadow, QingxiWorldPalette.Mist, QingxiWorldPalette.Leaf };
 
         public static TownExplorer Build(int caseIndex, Font font)
         {
@@ -67,7 +67,7 @@ namespace Qingxi.Editor
             PrepareAssets();
             var root = new GameObject("Menu Illustration · 清溪全景");
             var poster = root.AddComponent<QingxiPoster>();
-            Camera camera = MakeCamera(root.transform, "Menu Camera", new Color(0.85f, 0.89f, 0.84f), 5.5f);
+            Camera camera = MakeCamera(root.transform, "Menu Camera", QingxiWorldPalette.Mist, 5.5f);
             Vector3 center = new Vector3(0f, 0f, -10f);
             camera.transform.position = center;
             poster.Configure(camera, center);
@@ -110,8 +110,6 @@ namespace Qingxi.Editor
                 AssetDatabase.CreateAsset(illustrationMaterial, materialPath);
             }
             else illustrationMaterial.shader = Shader.Find("Clearbrook/Flat Illustration");
-            illustrationMaterial.SetFloat("_Flatness", 1f);
-            illustrationMaterial.SetFloat("_PaletteSmoothness", 2f);
             EditorUtility.SetDirty(illustrationMaterial);
         }
 
@@ -188,7 +186,9 @@ namespace Qingxi.Editor
             plaque.transform.SetParent(go.transform, false);
             Stretch((RectTransform)plaque.transform, Vector2.zero, Vector2.one);
             Image image = plaque.GetComponent<Image>();
-            image.color = new Color(1f, 0.98f, 0.91f, 0.95f);
+            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/FieldUI/Stationery/PaperTab.png");
+            image.type = Image.Type.Sliced;
+            image.color = QingxiWorldPalette.Cream;
             image.raycastTarget = false;
             title = LabelText(go.transform, "Name", name, font, 28, new Vector2(0f, 0.44f), Vector2.one);
             title.fontStyle = FontStyle.Bold;
@@ -204,9 +204,12 @@ namespace Qingxi.Editor
             var text = go.GetComponent<Text>();
             text.font = font;
             text.fontSize = size;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = size - 5;
+            text.resizeTextMaxSize = size;
             text.alignment = TextAnchor.MiddleCenter;
-            text.color = new Color(0.14f, 0.25f, 0.22f);
-            text.text = value;
+            text.color = QingxiWorldPalette.Charcoal;
+            text.text = QingxiLocalization.Text(value);
             text.raycastTarget = false;
             return text;
         }

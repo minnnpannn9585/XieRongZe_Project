@@ -41,18 +41,21 @@ namespace Qingxi
             public Text Label;
         }
 
-        static readonly Color Page = new Color(0.847f, 0.886f, 0.855f, 1f);
-        static readonly Color Board = new Color(0.957f, 0.945f, 0.910f, 1f);
-        static readonly Color Panel = new Color(0.984f, 0.973f, 0.949f, 1f);
-        static readonly Color Card = new Color(0.902f, 0.929f, 0.906f, 1f);
-        static readonly Color Paper = new Color(0.110f, 0.157f, 0.141f, 1f);
-        static readonly Color Muted = new Color(0.369f, 0.420f, 0.392f, 1f);
-        static readonly Color Gold = new Color(0.122f, 0.416f, 0.345f, 1f);
-        static readonly Color Ink = new Color(0.973f, 0.961f, 0.925f, 1f);
-        static readonly Color SurfaceColor = new Color(0.184f, 0.435f, 0.369f, 1f);
-        static readonly Color DeepColor = new Color(0.612f, 0.290f, 0.220f, 1f);
-        static readonly Color Ok = new Color(0.122f, 0.416f, 0.345f, 1f);
-        static readonly Color Bad = new Color(0.612f, 0.290f, 0.220f, 1f);
+        // Dark inks stay readable across the paper, sky and coral button faces.
+        static readonly Color Pencil = new Color32(59, 53, 54, 255);
+        static readonly Color Muted = new Color32(96, 89, 87, 255);
+        static readonly Color BlueInk = new Color32(65, 90, 105, 255);
+        static readonly Color RedInk = new Color32(145, 67, 69, 255);
+        static readonly Color MeadowInk = new Color32(77, 99, 64, 255);
+        static readonly Color Cream = new Color32(255, 248, 239, 255);
+        static readonly Color SecondaryTab = new Color32(214, 228, 227, 255);
+        static readonly Color SkyTab = new Color32(168, 201, 202, 255);
+        static readonly Color CoralTab = new Color32(232, 155, 140, 255);
+        static readonly Color MeadowTab = new Color32(196, 211, 166, 255);
+        static readonly Color InactiveTab = new Color32(236, 226, 218, 255);
+
+        static Color ModalShade(byte alpha) => new Color32(65, 67, 79, alpha);
+
         const string UnlockedKey = "Qingxi.UnlockedThrough";
         const string ClearedKey = "Qingxi.ClearedMask";
 
@@ -122,7 +125,6 @@ namespace Qingxi
         void Awake()
         {
             uiFont = LoadUiFont();
-            WarmFont();
             foreach (Text text in GetComponentsInChildren<Text>(true))
                 text.font = uiFont;
             LoadProgress();
@@ -277,33 +279,19 @@ namespace Qingxi
                 CleanupSave.Begin(caseIndex);
             }
             else InvestigationSave.Clear(caseIndex);
-            resultStrip.color = resultCorrect ? Ok : Bad;
+            resultStrip.color = resultCorrect ? MeadowInk : RedInk;
             RefreshResultText();
-            resultTitle.color = resultCorrect ? Ok : Bad;
+            resultTitle.color = resultCorrect ? MeadowInk : RedInk;
             if (explorer != null)
                 explorer.PresentLandmark();
             if (resultDim != null)
             {
                 resultDim.color = resultCorrect
-                    ? new Color(0.12f, 0.32f, 0.24f, 0.18f)
-                    : new Color(0.36f, 0.12f, 0.08f, 0.46f);
+                    ? ModalShade(48)
+                    : new Color32(100, 70, 75, 102);
             }
             Show(Phase.Result);
             Punch(resultTitle.rectTransform);
-        }
-
-        /// <summary>Re-renders translated text without changing investigation or UI state.</summary>
-        public void RefreshLanguage()
-        {
-            if (loadingScene) return;
-            if (sceneCaseIndex < 0) { RefreshMenu(); return; }
-            if (session == null) return;
-            ApplyCaseChrome();
-            RefreshInvestigation();
-            if (explorer != null) explorer.RefreshMarks();
-            if (activePhase == Phase.Result && selectedSuspect.HasValue) RefreshResultText();
-            if (cleanupGame != null) cleanupGame.Refresh();
-            if (journalOverlay != null && journalOverlay.activeSelf) RefreshJournalContents();
         }
 
         void RefreshResultText()
@@ -413,31 +401,30 @@ namespace Qingxi
                 bool cleared = (clearedMask & (1 << i)) != 0;
                 LevelButton level = levelButtons[i];
                 level.Button.interactable = !locked;
-                level.Image.color = Card;
+                level.Image.color = locked ? InactiveTab : SkyTab;
+                level.Label.color = locked ? Muted : Pencil;
                 if (locked)
                 {
                     level.Label.text = L.Format("第 {0} 关 · {1} · 未解锁", i + 1, L.Text(current.ChapterName));
-                    level.Label.color = Muted;
                 }
                 else if (CleanupSave.TryLoad(i, out _))
                 {
+                    level.Image.color = CoralTab;
                     level.Label.text = L.Format("第 {0} 关 · {1} · 继续治理", i + 1, L.Text(current.ChapterName));
-                    level.Label.color = Gold;
                 }
                 else if (cleared)
                 {
+                    level.Image.color = MeadowTab;
                     level.Label.text = L.Format("第 {0} 关 · {1} · 已通关", i + 1, L.Text(current.ChapterName));
-                    level.Label.color = Gold;
                 }
                 else
                 {
                     level.Label.text = L.Format("第 {0} 关 · {1}", i + 1, L.Text(current.ChapterName));
-                    level.Label.color = Paper;
                 }
                 if (!locked && InvestigationSave.TryLoad(i, out InvestigationSession saved) && saved.Clues.Count > 0)
                 {
                     level.Label.text = L.Format("第 {0} 关 · {1} · 继续调查", i + 1, L.Text(current.ChapterName));
-                    level.Image.color = new Color(0.80f, 0.88f, 0.81f);
+                    level.Image.color = CoralTab;
                 }
             }
         }
@@ -469,7 +456,7 @@ namespace Qingxi
                 Punch(pointsText.rectTransform);
             shownPoints = session.Points;
             pointsText.text = L.Format("行动点    {0} / {1}", session.Points, QingxiCases.StartingPoints);
-            pointsText.color = session.Points == 0 ? DeepColor : Gold;
+            pointsText.color = session.Points == 0 ? RedInk : BlueInk;
         }
 
         void RefreshDetail()
@@ -486,7 +473,7 @@ namespace Qingxi
             surfaceBody.text = progress.SurfaceDone
                 ? L.Text(def.SurfaceClue)
                 : L.Text("尚未观察。信息偏模糊，可能夹带干扰。");
-            surfaceBody.color = progress.SurfaceDone ? Paper : Muted;
+            surfaceBody.color = progress.SurfaceDone ? Pencil : Muted;
 
             if (progress.DeepDone)
             {
@@ -507,7 +494,7 @@ namespace Qingxi
             deepBody.text = progress.DeepDone
                 ? L.Text(def.DeepClue)
                 : L.Text("尚未核查。关键线索可以直接佐证或排除某个污染源。");
-            deepBody.color = progress.DeepDone ? Gold : Muted;
+            deepBody.color = progress.DeepDone ? BlueInk : Muted;
             PlayFade(detailGroup);
         }
 
@@ -525,32 +512,17 @@ namespace Qingxi
             }
             else
             {
-                notebookText.color = Paper;
+                notebookText.color = Pencil;
                 var sb = new StringBuilder();
                 for (int i = 0; i < session.Clues.Count; i++)
                 {
                     ClueRecord clue = session.Clues[i];
                     string name = L.Text(session.Case.Areas[clue.Area].Name);
-                    if (clue.IsKey)
-                    {
-                        sb.Append("<color=#9C4A38>");
-                        sb.Append(L.Text("[关键]"));
-                        sb.Append("  ");
-                        sb.Append(name);
-                        sb.Append(L.Text("："));
-                        sb.Append(L.Text(clue.Text));
-                        sb.Append("</color>\n\n");
-                    }
-                    else
-                    {
-                        sb.Append("<color=#1C2824>");
-                        sb.Append(L.Text("[普通]"));
-                        sb.Append("  ");
-                        sb.Append(name);
-                        sb.Append(L.Text("："));
-                        sb.Append(L.Text(clue.Text));
-                        sb.Append("</color>\n\n");
-                    }
+                    Color ink = clue.IsKey ? RedInk : Pencil;
+                    sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(ink)).Append('>');
+                    sb.Append(L.Text(clue.IsKey ? "[关键]" : "[普通]"));
+                    sb.Append("  ").Append(name).Append(L.Text("："));
+                    sb.Append(L.Text(clue.Text)).Append("</color>\n\n");
                 }
 
                 notebookText.text = sb.ToString();
@@ -569,8 +541,8 @@ namespace Qingxi
             for (int i = 0; i < choices.Length; i++)
             {
                 bool on = selectedSuspect == choices[i].Index;
-                choices[i].Image.color = on ? Gold : Card;
-                choices[i].Label.color = on ? Ink : Paper;
+                choices[i].Image.color = on ? CoralTab : SecondaryTab;
+                choices[i].Label.color = Pencil;
                 choices[i].Image.GetComponent<UiPress>().SetRest(on ? 1.03f : 1f);
             }
 
@@ -785,74 +757,7 @@ namespace Qingxi
         static Font LoadUiFont()
         {
             Font bundled = Resources.Load<Font>("Fonts/QingxiUI");
-            if (bundled != null) return bundled;
-            string[] names = { "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "SimHei", "SimSun" };
-            for (int i = 0; i < names.Length; i++)
-            {
-                Font font = Font.CreateDynamicFontFromOSFont(names[i], 32);
-                if (FontMatches(font, names[i]))
-                    return font;
-            }
-
-            Debug.LogWarning("清溪治理手记：未找到微软雅黑或黑体，中文可能无法显示。");
-            return Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            return bundled != null ? bundled : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         }
-
-        static bool FontMatches(Font font, string requested)
-        {
-            if (font == null || font.fontNames == null)
-                return false;
-
-            for (int i = 0; i < font.fontNames.Length; i++)
-            {
-                string name = font.fontNames[i];
-                if (string.IsNullOrEmpty(name))
-                    continue;
-                if (string.Equals(name, requested, StringComparison.OrdinalIgnoreCase))
-                    return true;
-                if (name.IndexOf(requested, StringComparison.OrdinalIgnoreCase) >= 0)
-                    return true;
-            }
-
-            return false;
-        }
-
-        void WarmFont()
-        {
-            var sb = new StringBuilder();
-            sb.Append("清溪治理手记开始调查提交结论表面观察深入核查免费点数不足已观察已深查未查线索笔记");
-            sb.Append("锁定主要污染源确认结论返回调查重新调查下一关再调查本关通关失败你的结论正确答案线索提示调查点数");
-            sb.Append("选择关卡通关后解锁下一关未解锁已通关放弃关卡返回主菜单行动点按离开移动靠近场所调查未调查第关");
-            for (int c = 0; c < QingxiCases.Count; c++)
-            {
-                CaseDefinition current = QingxiCases.Get(c);
-                sb.Append(current.ChapterName);
-                sb.Append(current.PlaceName);
-                sb.Append(current.MapCaption);
-                sb.Append(current.IntroBody);
-                sb.Append(current.SuccessText);
-                sb.Append(current.FailText);
-                sb.Append(current.ClueHint);
-                for (int i = 0; i < current.Areas.Length; i++)
-                {
-                    sb.Append(current.Areas[i].Name);
-                    sb.Append(current.Areas[i].ShortName);
-                    sb.Append(current.Areas[i].SurfaceClue);
-                    sb.Append(current.Areas[i].DeepClue);
-                }
-
-                for (int i = 0; i < current.Suspects.Length; i++)
-                    sb.Append(current.Suspects[i].Label);
-            }
-
-            string corpus = sb.ToString();
-            int[] sizes = { 16, 18, 20, 22, 24, 26, 28, 30, 32, 40, 48, 56 };
-            for (int i = 0; i < sizes.Length; i++)
-            {
-                uiFont.RequestCharactersInTexture(corpus, sizes[i], FontStyle.Normal);
-                uiFont.RequestCharactersInTexture(corpus, sizes[i], FontStyle.Bold);
-            }
-        }
-
     }
 }

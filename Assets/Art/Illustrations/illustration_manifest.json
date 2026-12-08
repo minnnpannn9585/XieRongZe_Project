@@ -1,14 +1,14 @@
 {
   "version": 1,
   "generator": "Built-in image_gen.imagegen (no CLI/API fallback)",
-  "intendedStyle": "Pure flat color block illustration, sage/pine/turquoise/terracotta/ochre/cream palette.",
+  "intendedStyle": "Flat-color illustration in mist blue, meadow green, wheat, cloud pink, warm cream and coral.",
   "coordinates": "rectUnityBottomLeft = [x, y, width, height] in source pixels. Source PNG y grows downward, Unity rect y grows upward.",
   "importNotes": [
     "The generator returned actual sizes below rather than requested resolutions.",
     "Do not use exact equal-cell slicing: generated atlas spacing has small deviations; measured transparent seams are encoded here.",
     "For transparent sprites, trim to visible alpha > 0.10 within each specified rect; retain 2px padding and use bilinear filtering and clamp wrap.",
     "Near-transparent RGB fringe specks have alpha about 1/255. They look strong in the tool's transparency preview but have negligible contribution when alpha-blended. Do not infer crop bounds from alpha > 0 alone.",
-    "PNG illustrations still contain slight tonal variation after requested flat-color edits. The project may use its finite-palette illustration material for a strictly uniform-color game presentation.",
+    "The atlas palette is baked into the PNGs. Sprite dimensions, alpha and slices are preserved. Original and recolored terrain and investigation atlases yield identical painted-water classifications. The optional Flatness material control uses the same delivery swatches.",
     "Terrain panel boundary rows are antialiased. Rects omit 1-2 seam pixels to prevent adjacent-map colors leaking at edges."
   ],
   "atlases": [
@@ -340,6 +340,7 @@
     },
     {
       "file": "menu_panorama.png",
+      "source": "ArtSource/Menu/RiverCover.svg",
       "width": 1122,
       "height": 1402,
       "alpha": false,

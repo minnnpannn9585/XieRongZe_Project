@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
   m_SharedTableData: {fileID: 11400000, guid: 3971009a6bbacf84992ff4308afb07ff, type: 2}
   m_Tables:
-  - {fileID: 11400000, guid: eded125a865237f4f900123ed35930f6, type: 2}
   - {fileID: 11400000, guid: be562d9577ad0a047a0ae7b1424e93a5, type: 2}
   m_Extensions: []
   m_Group: String Table

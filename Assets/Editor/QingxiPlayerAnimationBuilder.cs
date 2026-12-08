@@ -178,7 +178,7 @@ namespace Qingxi.Editor
             camera.scene = preview;
             camera.orthographic = true; camera.orthographicSize = 0.85f;
             camera.transform.position = new Vector3(0, 0.65f, -10);
-            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(0.957f, 0.945f, 0.910f);
+            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = QingxiWorldPalette.Cream;
             camera.cullingMask = ~0;
             var target = new RenderTexture(512, 512, 24);
             var pixels = new Texture2D(512, 512, TextureFormat.RGB24, false);

@@ -295,10 +295,12 @@ namespace Qingxi.Editor
                 Color linear = QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color;
                 colors.AddRange(new[] { linear, linear, linear, linear });
             }
-            Color wood = new Color32(215, 166, 67, 255), light = new Color32(228, 186, 94, 255), dark = new Color32(151, 108, 54, 255);
-            Color pine = new Color32(44, 87, 73, 255), cream = new Color32(245, 236, 206, 255);
+            Color wood = QingxiWorldPalette.Timber, light = QingxiWorldPalette.Blush, dark = QingxiWorldPalette.TimberEdge;
+            Color post = QingxiWorldPalette.Slate, cream = QingxiWorldPalette.Cream;
+            Color shadow = QingxiWorldPalette.Charcoal;
+            shadow.a = 0.22f;
             float half = length / 2f;
-            Quad(-half + 0.1f, -1f, half + 0.14f, 0.7f, new Color(0.12f, 0.24f, 0.2f, 0.22f));
+            Quad(-half + 0.1f, -1f, half + 0.14f, 0.7f, shadow);
             Quad(-half, -width / 2f, half, width / 2f, dark);
             int planks = Mathf.CeilToInt(length / 0.3f);
             for (int i = 0; i < planks; i++)
@@ -315,7 +317,7 @@ namespace Qingxi.Editor
                 for (int i = 0; i <= posts; i++)
                 {
                     float x = Mathf.Lerp(-half + 0.08f, half - 0.08f, i / (float)posts);
-                    Quad(x - 0.09f, y - 0.13f, x + 0.09f, y + 0.12f, pine);
+                    Quad(x - 0.09f, y - 0.13f, x + 0.09f, y + 0.12f, post);
                     Quad(x - 0.1f, y + 0.02f, x + 0.1f, y + 0.15f, cream);
                 }
                 var rail = go.AddComponent<BoxCollider2D>();

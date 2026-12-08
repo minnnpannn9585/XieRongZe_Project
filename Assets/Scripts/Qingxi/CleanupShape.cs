@@ -3,19 +3,41 @@ using UnityEngine.UI;
 
 namespace Qingxi
 {
-    /// <summary>Editable flat-color vector art for movable treatment equipment; no runtime textures.</summary>
+    /// <summary>Scene-authored equipment silhouettes shared by the guide and the movable part.</summary>
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class CleanupShape : MaskableGraphic
     {
         public enum Shape { Barrier, Elbow, PanelA, PanelB, PanelC, Support, Triangle, Step, House, Trapezoid, Diamond, Notch }
         [SerializeField] Shape shape;
+        [SerializeField] Sprite illustration;
         public Shape Kind => shape;
+        public override Texture mainTexture => illustration != null ? illustration.texture : base.mainTexture;
+
+        public void SetIllustration(Sprite sprite)
+        {
+            illustration = sprite;
+            SetAllDirty();
+        }
+
         public void Configure(Shape value) { shape = value; raycastTarget = false; SetVerticesDirty(); }
 
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
             var r = rectTransform.rect;
+            if (illustration != null)
+            {
+                var uv = UnityEngine.Sprites.DataUtility.GetOuterUV(illustration);
+                vh.AddVert(new Vector2(r.xMin, r.yMin), color, new Vector2(uv.x, uv.y));
+                vh.AddVert(new Vector2(r.xMin, r.yMax), color, new Vector2(uv.x, uv.w));
+                vh.AddVert(new Vector2(r.xMax, r.yMax), color, new Vector2(uv.z, uv.w));
+                vh.AddVert(new Vector2(r.xMax, r.yMin), color, new Vector2(uv.z, uv.y));
+                vh.AddTriangle(0, 1, 2);
+                vh.AddTriangle(0, 2, 3);
+                return;
+            }
+
+            // Legacy authored boards can still display their original geometry before reauthoring.
             void Polygon(Color tint, params Vector2[] points)
             {
                 int start = vh.currentVertCount;

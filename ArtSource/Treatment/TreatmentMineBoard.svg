@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600">
+  <path d="M19 26 Q28 12 57 14 Q333 21 553 11 Q853 6 1070 16 Q1100 17 1102 37 Q1110 222 1102 407 Q1103 420 1085 425 Q812 438 532 430 Q267 426 39 435 Q20 435 18 416 Q10 272 19 26Z" fill="#aba8a2"/>
+  <path d="M16 21 Q29 8 57 9 Q325 17 548 6 Q836 0 1070 11 Q1096 10 1098 33 Q1105 212 1097 401 Q1097 417 1074 419 Q828 428 531 424 Q259 418 38 428 Q18 427 16 412 Q7 267 16 21Z" fill="#f5e5da"/>
+  <path d="M18 127 Q118 108 227 126 C429 166 477 97 650 120 C813 149 886 114 1098 121 L1099 288 Q960 288 850 307 Q704 336 564 302 Q413 298 312 315 Q170 327 16 311Z" fill="#e4c8bd"/>
+  <path d="M15 153 Q111 131 218 149 C390 185 504 122 651 145 Q768 169 891 145 Q990 135 1099 146 L1098 282 Q949 281 838 301 Q702 314 563 289 Q455 280 336 298 Q206 327 17 292Z" fill="#c4dcda"/>
+  <path d="M15 177 Q133 153 246 178 Q374 199 505 168 Q619 149 747 172 Q844 185 941 162 Q1032 151 1099 165 L1099 267 Q988 257 875 275 Q724 306 567 274 Q474 261 345 284 Q170 316 16 274Z" fill="#9dbfc2"/>
+  <path d="M36 268 Q68 265 100 267" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M883 277 Q903 274 923 276" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M935 189 Q964.5 186 994 188" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M1019 208 Q1041.5 205 1064 207" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M410 175 Q431 172 452 174" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M369 282 Q384.5 279 400 281" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M738 281 Q751.5 278 765 280" fill="none" stroke="#eaf3ed" stroke-width="2.7" stroke-linejoin="round"/>
+  <path d="M42 125 Q95 99 150 104 Q201 108 251 86" fill="none" stroke="#c4ac9e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M777 345 Q831 324 891 339 Q945 351 1008 327" fill="none" stroke="#c4ac9e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M42 135 Q95 109 150 114 Q201 118 251 96" fill="none" stroke="#c4ac9e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M777 355 Q831 334 891 349 Q945 361 1008 337" fill="none" stroke="#c4ac9e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19 310 L33.3 289.1 L47.6 279.2 L68.5 283.6 L80.6 303.4 L74 312.2Z" fill="#b7aca5"/>
+  <path d="M47.6 279.2 L68.5 283.6 L80.6 303.4 L57.5 296.8Z" fill="#dfccc0"/>
+  <path d="M87.5 306 L95.95 293.65 L104.4 287.8 L116.75 290.4 L123.9 302.1 L120 307.3Z" fill="#b7aca5"/>
+  <path d="M104.4 287.8 L116.75 290.4 L123.9 302.1 L110.25 298.2Z" fill="#dfccc0"/>
+  <path d="M537.5 113 L545.95 100.65 L554.4 94.8 L566.75 97.4 L573.9 109.1 L570 114.3Z" fill="#b7aca5"/>
+  <path d="M554.4 94.8 L566.75 97.4 L573.9 109.1 L560.25 105.2Z" fill="#dfccc0"/>
+  <path d="M994 118 L1005.7 100.9 L1017.4 92.8 L1034.5 96.4 L1044.4 112.6 L1039 119.8Z" fill="#b7aca5"/>
+  <path d="M1017.4 92.8 L1034.5 96.4 L1044.4 112.6 L1025.5 107.2Z" fill="#dfccc0"/>
+  <path d="M953 122 L959.5 112.5 L966 108 L975.5 110 L981 119 L978 123Z" fill="#b7aca5"/>
+  <path d="M966 108 L975.5 110 L981 119 L970.5 116Z" fill="#dfccc0"/>
+  <path d="M1068 316 Q1064.218 308.286 1059.88 304.98 Q1061.55 310.8206 1068 316" fill="#9cac81"/>
+  <path d="M1068 316 Q1067.374 305.038 1064.52 300.34 Q1064.242 308.6398 1068 316" fill="#9cac81"/>
+  <path d="M1068 316 Q1074.473 307.474 1074.96 303.82 Q1070.297 310.2754 1068 316" fill="#9cac81"/>
+  <path d="M1068 316 Q1076.05 312.346 1077.28 310.78 Q1071.642 313.5466 1068 316" fill="#9cac81"/>
+  <path d="M1076 312 Q1072.218 304.286 1067.88 300.98 Q1069.55 306.8206 1076 312" fill="#9cac81"/>
+  <path d="M1076 312 Q1075.374 301.038 1072.52 296.34 Q1072.242 304.6398 1076 312" fill="#9cac81"/>
+  <path d="M1076 312 Q1082.473 303.474 1082.96 299.82 Q1078.297 306.2754 1076 312" fill="#9cac81"/>
+  <path d="M1076 312 Q1084.05 308.346 1085.28 306.78 Q1079.642 309.5466 1076 312" fill="#9cac81"/>
+  <path d="M502 118 Q498.2184 110.286 493.88 106.98 Q495.5504 112.8206 502 118" fill="#9cac81"/>
+  <path d="M502 118 Q501.3736 107.038 498.52 102.34 Q498.2416 110.6398 502 118" fill="#9cac81"/>
+  <path d="M502 118 Q508.4728 109.474 508.96 105.82 Q504.2968 112.2754 502 118" fill="#9cac81"/>
+  <path d="M502 118 Q510.0504 114.346 511.28 112.78 Q505.6424 115.5466 502 118" fill="#9cac81"/>
+  <path d="M17 459 Q18 441 37 439 Q344 447 542 437 Q810 428 1091 440 Q1108 442 1105 461 L1098 564 Q1098 581 1079 586 Q718 591 521 583 Q244 579 35 589 Q15 590 15 565Z" fill="#bcb1aa"/>
+  <path d="M16 455 Q17 437 34 435 Q339 440 538 432 Q828 425 1090 434 Q1106 436 1104 453 L1095 561 Q1094 576 1077 580 Q749 586 527 575 Q238 572 35 583 Q15 585 15 560Z" fill="#f5e5da"/>
+  <path d="M39 448 Q309 450 543 444 Q828 433 1078 445" fill="none" stroke="#d4c3b8" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="34" cy="453" rx="4.3" ry="4" fill="#aca5a0"/>
+  <ellipse cx="33" cy="451" rx="1.4" ry="1.4" fill="#fff8f0"/>
+  <ellipse cx="1080" cy="453" rx="4.3" ry="4" fill="#aca5a0"/>
+  <ellipse cx="1079" cy="451" rx="1.4" ry="1.4" fill="#fff8f0"/>
+</svg>

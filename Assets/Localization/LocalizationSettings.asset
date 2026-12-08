@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: LocalizationSettings
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Settings.LocalizationSettings
   m_StartupSelectors:
-  - rid: 1134318125817528320
   - rid: 1134318125817528321
   m_AvailableLocales:
     rid: 1134318123509088259
@@ -24,7 +23,7 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_ProjectLocaleIdentifier:
-    m_Code: zh-Hans
+    m_Code: en
   m_PreloadBehavior: 1
   m_InitializeSynchronously: 0
   references:
@@ -192,10 +191,6 @@ MonoBehaviour:
         - default
         - d
         - 
-    - rid: 1134318125817528320
-      type: {class: PlayerPrefLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data:
-        m_PlayerPreferenceKey: Qingxi.Language
     - rid: 1134318125817528321
       type: {class: SpecificLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data:

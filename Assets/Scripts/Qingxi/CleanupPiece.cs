@@ -31,7 +31,7 @@ namespace Qingxi
             Rect.anchorMin = Rect.anchorMax = target != null ? target.anchorMin : trayAnchor;
             Rect.anchoredPosition = Vector2.zero;
             artwork.localRotation = Quaternion.Euler(0, 0, -90 * rotation);
-            GetComponent<Image>().color = target != null ? new Color(0.12f, 0.42f, 0.35f, 0.06f) : new Color(1, 1, 1, 0.6f);
+            GetComponent<Image>().color = target != null ? new Color32(158, 182, 119, 18) : new Color32(255, 250, 240, 170);
         }
 
         public void OnBeginDrag(PointerEventData e)

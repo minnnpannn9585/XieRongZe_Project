@@ -22,7 +22,7 @@ namespace Qingxi
 
         void OnDrawGizmosSelected()
         {
-            Gizmos.color = new Color(1f, 0.75f, 0.2f);
+            Gizmos.color = QingxiWorldPalette.Wheat;
             Gizmos.DrawLine(ApproachA, ApproachB);
             Gizmos.DrawWireSphere(ApproachA, 0.32f);
             Gizmos.DrawWireSphere(ApproachB, 0.32f);

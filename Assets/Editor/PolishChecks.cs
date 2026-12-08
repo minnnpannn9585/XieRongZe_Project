@@ -4,7 +4,6 @@ using Qingxi;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace Qingxi.Editor
@@ -14,13 +13,11 @@ namespace Qingxi.Editor
     {
         const string Running = "Qingxi.Checks.Running";
         static int step;
-        static int languageStep;
-        static int journalLanguageStep;
         static double next;
         static double phaseWaitSince;
         static int errors;
         static readonly string[] Keys = { "Qingxi.UnlockedThrough", "Qingxi.ClearedMask",
-            "Qingxi.Investigation.0", "Qingxi.Investigation.1", "Qingxi.Investigation.2", QingxiLocalization.PreferenceKey,
+            "Qingxi.Investigation.0", "Qingxi.Investigation.1", "Qingxi.Investigation.2", QingxiLocalizationChecks.LegacyLanguageKey,
             "Qingxi.Cleanup.0", "Qingxi.Cleanup.1", "Qingxi.Cleanup.2" };
 
         [InitializeOnLoadMethod]
@@ -39,17 +36,20 @@ namespace Qingxi.Editor
             {
                 CheckSessions();
                 QingxiCleanupChecks.ValidateSaves();
+                QingxiLocalizationChecks.CheckLegacySaves();
                 QingxiLocalizationChecks.ValidateTables();
                 QingxiSceneChecks.Validate();
                 EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
             }
-            catch (Exception ex) { Debug.LogException(ex); QingxiLocalizationChecks.RestorePlayModeBuilder(); EditorApplication.Exit(1); return; }
+            catch (Exception ex) { Debug.LogException(ex); EditorApplication.Exit(1); return; }
             for (int i = 0; i < Keys.Length; i++)
             {
                 SessionState.SetBool(Keys[i] + ".Exists", PlayerPrefs.HasKey(Keys[i]));
                 SessionState.SetString(Keys[i] + ".Backup", i < 2 ? PlayerPrefs.GetInt(Keys[i]).ToString() : PlayerPrefs.GetString(Keys[i]));
                 PlayerPrefs.DeleteKey(Keys[i]);
             }
+            // Simulate an installation upgraded from the former Simplified Chinese version.
+            PlayerPrefs.SetString(QingxiLocalizationChecks.LegacyLanguageKey, "zh-Hans");
             PlayerPrefs.Save();
             SessionState.SetBool(Running, true);
             Install();
@@ -91,30 +91,6 @@ namespace Qingxi.Editor
             {
                 var game = UnityEngine.Object.FindAnyObjectByType<QingxiGame>();
                 Require(game != null, "No authored scene controller");
-                if (!game.GetComponent<QingxiLocaleController>().IsReady)
-                {
-                    if (phaseWaitSince == 0) phaseWaitSince = EditorApplication.timeSinceStartup;
-                    Require(EditorApplication.timeSinceStartup - phaseWaitSince < 30, "Localization did not initialize");
-                    return;
-                }
-                if (step == 4 && journalLanguageStep < 3)
-                {
-                    switch (journalLanguageStep++)
-                    {
-                        case 0:
-                            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("zh-Hans"); break;
-                        case 1:
-                            Require(Get<GameObject>(game, "journalOverlay").activeSelf, "Language switch closed the journal");
-                            Require(Get<Text>(game, "journalBody").text.Contains(QingxiCases.Get(0).Areas[0].DeepClue), "Journal did not translate to Chinese");
-                            Require(Get<InvestigationSession>(game, "session").Points == 2, "Language switch reset points");
-                            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en"); break;
-                        case 2:
-                            Require(Get<Text>(game, "journalBody").text.Contains(QingxiLocalization.Text(QingxiCases.Get(0).Areas[0].DeepClue)), "Journal did not translate back to English");
-                            Require(Get<InvestigationSession>(game, "session").Clues.Count == 2, "Language switch reset evidence");
-                            Debug.Log("LOCALIZATION CHECK: open journal and existing evidence retranslate without resetting state."); break;
-                    }
-                    return;
-                }
                 if (Get<Coroutine>(game, "phaseRoutine") != null)
                 {
                     if (phaseWaitSince == 0) phaseWaitSince = EditorApplication.timeSinceStartup;
@@ -122,34 +98,16 @@ namespace Qingxi.Editor
                     return;
                 }
                 phaseWaitSince = 0;
+                foreach (Text label in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+                    QingxiLocalizationChecks.CheckLabel(label);
                 if (step == 2 && !QingxiPlayerAnimationChecks.Advance(game)) return;
                 if ((step == 9 || step == 17 || step == 21) &&
                     !QingxiCleanupChecks.Advance(game, step == 9 ? 0 : step == 17 ? 1 : 2)) return;
-                if (step == 0 && languageStep < 4)
-                {
-                    var language = game.GetComponent<QingxiLocaleController>().LanguageDropdown;
-                    switch (languageStep++)
-                    {
-                        case 0:
-                            QingxiLocalizationChecks.CheckLocale("en", game);
-                            Capture("menu-en"); language.value = 0; break;
-                        case 1:
-                            QingxiLocalizationChecks.CheckLocale("zh-Hans", game);
-                            Capture("menu-zh"); language.Show(); break;
-                        case 2:
-                            Capture("language-dropdown");
-                            QingxiLocalizationChecks.ChooseEnglishFromOpenDropdown(game); break;
-                        case 3:
-                            QingxiLocalizationChecks.CheckLocale("en", game);
-                            QingxiLocalizationChecks.CheckSaveAcrossLocales();
-                            Debug.Log("LOCALIZATION CHECK: real dropdown selection / immediate bilingual refresh / saved startup locale / cross-language saves passed."); break;
-                    }
-                    return;
-                }
                 switch (step++)
                 {
                     case 0:
                         QingxiSceneChecks.CheckRuntime("MainMenu");
+                        QingxiLocalizationChecks.CheckMenuTitle(game);
                         Capture("menu"); Press(game, "BtnLevel_0"); break;
                     case 1:
                         QingxiSceneChecks.CheckRuntime("RiverTown");
@@ -164,10 +122,14 @@ namespace Qingxi.Editor
                         Require(!Get<TownExplorer>(game, "explorer").InputEnabled, "Journal input leak");
                         break;
                     case 4:
+                        Require(Get<InvestigationSession>(game, "session").Points == 2, "Reading the journal changed the investigation budget");
                         Capture("journal");
                         Require(Get<Text>(game, "journalBody").text.Contains(QingxiLocalization.Text(QingxiCases.Get(0).Areas[0].DeepClue)), "Missing evidence");
                         Call(game, "CloseJournal"); Call(game, "AbandonToMenu"); break;
-                    case 5: Call(game, "EnterCase", 0); break;
+                    case 5:
+                        PlayerPrefs.SetString("Qingxi.Investigation.0", "{\"version\":1,\"chapter\":\"河流浊水\",\"actions\":[0,1]}");
+                        PlayerPrefs.Save();
+                        Call(game, "EnterCase", 0); break;
                     case 6:
                         Require(Get<InvestigationSession>(game, "session").Clues.Count == 2, "Resume lost clues");
                         Require(UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length >= 1, "No camera");
@@ -214,7 +176,7 @@ namespace Qingxi.Editor
                         Press(game, "BtnResultMenu"); break;
                     case 22:
                         QingxiSceneChecks.CheckRuntime("MainMenu");
-                        QingxiLocalizationChecks.CheckLocale("en", game);
+                        QingxiLocalizationChecks.CheckMenuTitle(game);
                         int enabled = 0;
                         foreach (Camera cam in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None)) if (cam.enabled) enabled++;
                         Require(enabled == 1, "Camera handoff left multiple cameras: " + enabled);
@@ -238,7 +200,7 @@ namespace Qingxi.Editor
                 else PlayerPrefs.SetString(Keys[i], SessionState.GetString(Keys[i] + ".Backup", ""));
             }
             PlayerPrefs.Save();
-            QingxiLocalizationChecks.RestorePlayModeBuilder();
+
             EditorApplication.Exit(code);
         }
 
@@ -290,8 +252,7 @@ namespace Qingxi.Editor
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
                 canvas.worldCamera = camera;
                 canvas.sortingOrder = 32760;
-                // UGUI dropdowns use a child canvas with overrideSorting. Keep their popup above
-                // the temporarily raised screenshot canvas, just as in the normal Game View.
+                // Preserve the order of any overlay canvas while rendering the screenshot.
                 foreach (Canvas nested in nestedCanvases)
                     if (nested != canvas && nested.overrideSorting) nested.sortingOrder = 32761;
                 canvas.planeDistance = 1f;

@@ -19,6 +19,29 @@ namespace Qingxi.Editor
             Build();
         }
 
+        [MenuItem("Clearbrook/Rebuild Illustrated UI")]
+        public static void RebuildIllustratedUi()
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                for (int i = 0; i < SceneNames.Length; i++)
+                {
+                    var scene = EditorSceneManager.OpenScene("Assets/Scenes/" + SceneNames[i] + ".unity");
+                    var game = UnityEngine.Object.FindAnyObjectByType<QingxiGame>();
+                    if (game == null) throw new InvalidOperationException("Missing GameFlow in " + scene.name);
+                    game.EditorBuildUi(i - 1);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + scene.path);
+                }
+            }
+            finally
+            {
+                if (setup.Length > 0 && !string.IsNullOrEmpty(setup[0].path))
+                    EditorSceneManager.RestoreSceneManagerSetup(setup);
+            }
+        }
+
         public static void Build()
         {
             QingxiLocalizationBuilder.ImportTables();

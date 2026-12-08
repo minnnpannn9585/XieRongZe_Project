@@ -34,7 +34,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
-    - _Flatness: 1
+    - _Flatness: 0
     - _PaletteSmoothness: 2
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}

@@ -5,7 +5,6 @@ using Qingxi;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace Qingxi.Editor
@@ -140,18 +139,8 @@ namespace Qingxi.Editor
                     Drag(MatchingPiece(board,0),new Vector2(-100,-100));
                     Require(board.PlacedMask==3,"Bad re-drop removed an installed part");
                     Place(board,0);
-                    LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("zh-Hans");
                     return false;
                 case 4:
-                    Require(board.PlacedMask==3 && board.GetComponentsInChildren<Text>().Any(t=>t.text==(chapter==0?"隔板拦截":chapter==1?"溢流水引流":"修复矿硐挡墙")),"Treatment language switch failed or reset progress");
-                    PolishChecks.Capture("cleanup-"+chapter+"-zh");
-                    if(chapter!=1)
-                    {
-                        Press(game,"BtnCleanupReset");
-                        PolishChecks.Capture("cleanup-"+chapter+"-start-zh");
-                    }
-                    LocalizationSettings.SelectedLocale=LocalizationSettings.AvailableLocales.GetLocale("en"); return false;
-                case 5:
                     Require(board.GetComponentsInChildren<Text>().Any(t=>t.text==QingxiLocalization.Text(chapter==0?"隔板拦截":chapter==1?"溢流水引流":"修复矿硐挡墙")),"Treatment English title missing");
                     Press(game,"BtnCleanupReset");
                     Require(board.PlacedMask==0 && CleanupSave.TryLoad(chapter,out var reset) && reset.placed==0,"Reset did not persist");
@@ -163,7 +152,7 @@ namespace Qingxi.Editor
                         Require(board.Pieces.Count(p=>Enumerable.Range(0,3).All(s=>board.InstalledPiece(s)!=p.Index))==2,"Distractors should remain unused");
                     }
                     return false;
-                case 6:
+                case 5:
                     if(chapter==1)
                     {
                         foreach(var piece in board.Pieces)
@@ -178,13 +167,13 @@ namespace Qingxi.Editor
                     QingxiSceneChecks.CheckRuntime(QingxiGame.SceneNameForCase(chapter));
                     PolishChecks.Capture("cleanup-"+chapter+"-en");
                     Press(game,"BtnCleanupPrimary"); return false;
-                case 7:
+                case 6:
                     if(game.CleanupInputEnabled) { PolishChecks.Capture("cleanup-"+chapter+"-flow-en"); stage--; return false; }
                     Require(!CleanupSave.TryLoad(chapter,out _),"Completed treatment save remained");
                     Require(!InvestigationSave.TryLoad(chapter,out _),"Completed investigation save remained");
                     Require((PlayerPrefs.GetInt("Qingxi.ClearedMask") & (1<<chapter))!=0,"Treatment did not clear chapter");
                     Require(PlayerPrefs.GetInt("Qingxi.UnlockedThrough")==Mathf.Min(chapter+1,2),"Treatment did not unlock next chapter");
-                    Debug.Log("CLEANUP CHECK: chapter "+chapter+" / drag raycasts / silhouette matching / distractors / shuffled-tray resume / rotations / reset / bilingual UI / completion gate passed.");
+                    Debug.Log("CLEANUP CHECK: chapter "+chapter+" / drag raycasts / silhouette matching / distractors / shuffled-tray resume / rotations / reset / English UI / completion gate passed.");
                     return true;
                 default: return true;
             }

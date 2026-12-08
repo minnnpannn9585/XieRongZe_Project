@@ -4,7 +4,7 @@ Shader "Clearbrook/Flat Illustration"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         [MainColor] _Color ("Tint", Color) = (1, 1, 1, 1)
-        _Flatness ("Flatness", Range(0, 1)) = 1
+        _Flatness ("Flatness", Range(0, 1)) = 0
         _PaletteSmoothness ("Palette Smoothness (Texels)", Range(0, 3)) = 2
         [HideInInspector] _RendererColor ("Renderer Color", Color) = (1, 1, 1, 1)
         [HideInInspector] _AlphaTex ("External Alpha", 2D) = "white" {}
@@ -74,54 +74,7 @@ Shader "Clearbrook/Flat Illustration"
                 half _EnableExternalAlpha;
             CBUFFER_END
 
-            // Authored sRGB swatches, shared by every environment, prop and character.
-            // Few, widely spaced shades collapse gentle source-image variation into
-            // flat shapes. No luminance bands, spatial noise or dithering are added.
-            static const float3 QingxiPalette[24] =
-            {
-                float3(245, 236, 206) / 255.0, // cream paper / paths
-                float3(255, 252, 243) / 255.0, // warm white highlights
-                float3(23, 63, 54) / 255.0,    // deep pine
-                float3(44, 87, 73) / 255.0,    // forest green
-                float3(85, 122, 92) / 255.0,   // mid pine
-                float3(141, 159, 103) / 255.0, // sage leaves
-                float3(165, 182, 129) / 255.0, // meadow green
-                float3(39, 143, 166) / 255.0,  // blue water / equipment
-                float3(92, 180, 186) / 255.0,  // clear turquoise water
-                float3(137, 204, 203) / 255.0, // shallow water
-                float3(66, 111, 119) / 255.0,  // distant blue mountains
-                float3(103, 147, 151) / 255.0, // misty blue green
-                float3(214, 167, 68) / 255.0,  // ochre fields
-                float3(238, 198, 110) / 255.0, // straw / timber
-                float3(152, 115, 68) / 255.0,  // earth / timber detail
-                float3(206, 119, 72) / 255.0,  // terracotta
-                float3(234, 105, 41) / 255.0,  // orange roofs / safety gear
-                float3(180, 176, 160) / 255.0, // warm stone
-                float3(213, 209, 198) / 255.0, // pale stone
-                float3(128, 127, 115) / 255.0, // rock detail
-                float3(51, 69, 73) / 255.0,    // slate roofs
-                float3(233, 178, 139) / 255.0, // skin
-                float3(245, 206, 170) / 255.0, // light skin
-                float3(37, 49, 43) / 255.0    // ink / hair
-            };
-
-            float3 NearestPaletteColor(float3 srgb)
-            {
-                float3 nearest = QingxiPalette[0];
-                float nearestDistance = 1e6;
-                [unroll]
-                for (int i = 0; i < 24; ++i)
-                {
-                    float3 difference = srgb - QingxiPalette[i];
-                    float distance = dot(difference, difference);
-                    if (distance < nearestDistance)
-                    {
-                        nearestDistance = distance;
-                        nearest = QingxiPalette[i];
-                    }
-                }
-                return nearest;
-            }
+            #include "QingxiIllustrationPalette.hlsl"
 
             half4 SampleIllustration(float2 uv)
             {

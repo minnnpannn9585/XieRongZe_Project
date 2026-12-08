@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.IO;
 using Qingxi;
 using UnityEditor;
@@ -18,10 +16,8 @@ namespace Qingxi.Editor
     public static class QingxiLocalizationBuilder
     {
         const string Folder = "Assets/Localization";
-        [Serializable] public sealed class Translation { public string source; public string english; }
-        [Serializable] public sealed class Catalog { public Translation[] entries; }
 
-        [MenuItem("Clearbrook/Localization/Import Bilingual String Tables")]
+        [MenuItem("Clearbrook/Localization/Import English String Table")]
         public static void ImportTables()
         {
             Directory.CreateDirectory(Folder + "/Locales");
@@ -36,43 +32,26 @@ namespace Qingxi.Editor
             }
             LocalizationEditorSettings.ActiveLocalizationSettings = settings;
             settings.GetStartupLocaleSelectors().Clear();
-            settings.GetStartupLocaleSelectors().Add(new PlayerPrefLocaleSelector { PlayerPreferenceKey = QingxiLocalization.PreferenceKey });
             settings.GetStartupLocaleSelectors().Add(new SpecificLocaleSelector { LocaleId = new LocaleIdentifier("en") });
-            var locales = new List<Locale>();
-            foreach (string code in QingxiLocalization.LocaleCodes)
+            string localePath = Folder + "/Locales/en.asset";
+            var locale = AssetDatabase.LoadAssetAtPath<Locale>(localePath);
+            if (locale == null)
             {
-                string localePath = Folder + "/Locales/" + code + ".asset";
-                var locale = AssetDatabase.LoadAssetAtPath<Locale>(localePath);
-                if (locale == null)
-                {
-                    locale = Locale.CreateLocale(code);
-                    locale.LocaleName = code == "en" ? "English" : "简体中文";
-                    AssetDatabase.CreateAsset(locale, localePath);
-                }
-                LocalizationEditorSettings.AddLocale(locale);
-                locales.Add(locale);
+                locale = Locale.CreateLocale("en");
+                locale.LocaleName = "English";
+                AssetDatabase.CreateAsset(locale, localePath);
             }
-            LocalizationSettings.ProjectLocale = locales[0];
+            LocalizationEditorSettings.AddLocale(locale);
+            LocalizationSettings.ProjectLocale = locale;
             var collection = LocalizationEditorSettings.GetStringTableCollection(QingxiLocalization.TableName);
             if (collection == null)
-                collection = LocalizationEditorSettings.CreateStringTableCollection(QingxiLocalization.TableName, Folder + "/Tables", locales);
-            var catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(Folder + "/Translations.json"));
-            var seen = new HashSet<string>();
-            foreach (var row in catalog.entries)
-            {
-                if (string.IsNullOrWhiteSpace(row.source) || string.IsNullOrWhiteSpace(row.english) || !seen.Add(row.source))
-                    throw new InvalidDataException("Missing or duplicate translation: " + row.source);
-                foreach (var locale in locales)
-                {
-                    var table = (StringTable)collection.GetTable(locale.Identifier);
-                    table.AddEntry(row.source, locale.Identifier.Code == "en" ? row.english : row.source);
-                }
-            }
-            foreach (var table in collection.StringTables)
-            {
-                LocalizationEditorSettings.SetPreloadTableFlag(table, true);
-                EditorUtility.SetDirty(table);
-            }
+                collection = LocalizationEditorSettings.CreateStringTableCollection(QingxiLocalization.TableName, Folder + "/Tables", new[] { locale });
+            var table = (StringTable)collection.GetTable(locale.Identifier);
+            var entries = QingxiLocalization.ReloadEnglish();
+            foreach (var entry in entries)
+                table.AddEntry(entry.Key, entry.Value);
+            LocalizationEditorSettings.SetPreloadTableFlag(table, true);
+            EditorUtility.SetDirty(table);
             EditorUtility.SetDirty(collection.SharedData);
             EditorUtility.SetDirty(collection);
             EditorUtility.SetDirty(settings);
@@ -80,7 +59,7 @@ namespace Qingxi.Editor
             addressables.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.BuildWithPlayer;
             EditorUtility.SetDirty(addressables);
             AssetDatabase.SaveAssets();
-            Debug.Log("QINGXI LOCALIZATION: imported " + seen.Count + " Chinese/English entries into Unity String Tables.");
+            Debug.Log("QINGXI LOCALIZATION: imported " + entries.Count + " entries into the English String Table.");
         }
 
         [MenuItem("Clearbrook/Localization/Configure Authored Scenes")]

@@ -51,7 +51,7 @@ namespace Qingxi
             if (title != null) title.text = QingxiLocalization.Text(session.Case.Areas[index].ShortName);
             AreaProgress progress = session.GetProgress(index);
             status.text = QingxiLocalization.Text(progress.DeepDone ? "已深查" : progress.SurfaceDone ? "已观察" : "未调查");
-            status.color = progress.DeepDone ? new Color(0.12f, 0.42f, 0.35f) : new Color(0.3f, 0.37f, 0.32f);
+            status.color = progress.DeepDone ? QingxiWorldPalette.Clay : QingxiWorldPalette.Slate;
         }
 
         public void UpdatePresentation(Vector2 player, bool selected, bool locked)
@@ -67,9 +67,9 @@ namespace Qingxi
 
         void OnDrawGizmosSelected()
         {
-            Gizmos.color = new Color(0.2f, 0.75f, 0.55f, 0.8f);
+            Gizmos.color = QingxiWorldPalette.Mist;
             Gizmos.DrawWireSphere(transform.position, interactionRange);
-            Gizmos.color = new Color(1f, 0.7f, 0.25f, 0.8f);
+            Gizmos.color = QingxiWorldPalette.Coral;
             Gizmos.DrawWireSphere(Entrance, 1.45f);
         }
     }

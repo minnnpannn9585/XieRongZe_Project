@@ -14,6 +14,7 @@
     "prompt": "Use case: illustration-story. FINAL GAME ART for a Unity educational cleanup minigame. The user explicitly requests an EXTREMELY SIMPLE picture, the previous attempt had far too much detail. Square composition, only 5-7 HUGE geometric silhouettes, 7 solid colors maximum: warm cream, pale sage, dark forest, muted teal, pale blue, ochre, rusty brown. Absolutely uniform solid fills, NO gradient, NO shading, NO texture, NO grain, NO outlines. A minimal flat vector-style editorial illustration. Lots of empty cream space. No text, letters, numbers, UI or watermark. No decorative foliage, no grass strokes, no pebbles, no fence, no background landscape, no small detail. Subject: a single large ochre mountain silhouette with one dark forest mine opening, a simple low retaining wall of THREE teal blocks with obvious gaps, one rusty-brown water ribbon from opening directed toward one small rectangular collection basin, and TWO simple timber support beams lying to the side. Nothing else: omit trees, foliage, pebbles, rock texture and layers of mountains. Large icon-like diagrammatic illustration, not a busy scene."
   }
 ],
+  "colorTreatment": "Final and alternate illustrations use the same baked mist-blue, grass-green, wheat, cream and coral palette as the world atlases. Rust marks wastewater and slate marks equipment. The generation prompts describe the original images before this pass.",
   "purpose": "Three flat-color illustrations for authored treatment minigames",
   "assets": [
     {

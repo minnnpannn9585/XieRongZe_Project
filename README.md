@@ -1,6 +1,6 @@
 # 清溪治理手记
 
-英文名：**Clearbrook: A Riverkeeper's Journal**。英文界面中的「清溪」统一译为 **Clearbrook**，包括 Clearbrook Town、Clearbrook Reservoir 和 Clearbrook Mountain Creek；中文界面沿用原名。
+**Clearbrook: A Riverkeeper's Journal** 是一款全英文环保调查游戏。三章依次前往 Clearbrook Town、Clearbrook Reservoir 和 Clearbrook Mountain Creek。
 
 俯视角环保调查游戏：走访现场、收集证据，在 3 点调查权限内判断污染源。
 
@@ -52,7 +52,7 @@ URP 配置的序列化版本也已对齐 17.0.4：管线资产为 12、全局设
 
 场景验证使用略大于角色半径的 0.34 单位净空检查，从出生点搜索到每个实际入口，并对搜索路径做连续圆形扫掠；还通过真实 Rigidbody2D 模拟检查岸边阻挡、桥梁双向通过和护栏阻挡。水域阻挡允许玩家在木桥或栈道上跨越水面。
 
-`QingxiCase.cs` 保留三关文本与调查规则；`InvestigationSave.cs` 处理存档校验。界面排版代码位于仅编辑器编译的 `QingxiGame.Editor.cs`，玩家构建不会包含它。
+`QingxiCase.cs` 保留三关文本与调查规则；`InvestigationSave.cs` 处理存档校验。界面排版由 `QingxiGame*.Editor.cs` 在编辑器中生成。
 
 ## 角色四帧动画
 
@@ -66,27 +66,29 @@ URP 配置的序列化版本也已对齐 17.0.4：管线资产为 12、全局设
 
 ## 插画素材
 
-`Assets/Art/Illustrations` 包含用内置 imagegen 绘制的 4 张图、24 个 Sprite：15 处调查地标、调查员、4 类植被岩石、3 张地貌图和菜单全景。
+`Assets/Art/Illustrations` 包含 15 处调查地标、调查员、4 类植被岩石、3 张地貌图和简色河湾封面。
 
-材质 `IllustrationUnlit.mat` 使用 `Clearbrook/Flat Illustration`，把原图轻微色调变化统一为有限调色板中的纯色块。`Flatness = 1` 为纯色表现，设为 0 可查看原画；`Palette Smoothness` 控制选色前的细噪点平滑。SpriteRenderer 可直接更换图案。
+手绘界面素材位于 `Assets/Art/FieldUI`。菜单与任务简报共用三枚地点图案，现场调查与笔记使用横线本，推理、结案和治理分别使用卷宗、报告纸和夹板。纸页、页签及治理零件的矢量原稿在 `ArtSource` 中。可以直接在场景中修改排版。执行 `Clearbrook / Rebuild Illustrated UI` 会重建四个场景的 GameFlow Canvas。
+
+场景、角色和界面使用雾蓝、草绿、奶油白、云粉与珊瑚红。常用操作以珊瑚色突出，辅助按钮使用浅雾蓝，正文使用暖炭灰。世界和治理插画已在 PNG 中定色，两套材质默认按原色显示。将材质的 `Flatness` 调到 1 即可使用 `QingxiIllustrationPalette.hlsl` 的共享色板量化替换的贴图。
 
 `illustration_manifest.json` 保存完整生成提示词、尺寸与切片坐标。图集分隔并非严格等宽，使用 `QingxiArtImporter` 的已校准切片；导入器不会修改源 PNG。背景是地貌插画，建筑与角色是独立可移动物体。
 
 字体为 Noto Sans CJK SC Regular，已随项目存入 `Assets/Resources/Fonts/QingxiUI.otf`；许可证见同目录 `OFL.txt`，来源为 [Noto CJK](https://github.com/notofonts/noto-cjk)。
 
-## 中英双语
+## 英文文本与旧存档
 
-在编辑器中打开 `MainMenu.unity` 即可预览英文主菜单，包括标题、说明和三个关卡按钮，无需进入 Play 模式。
+四个场景中的菜单、地点标牌、任务简报、调查笔记、推理报告和治理反馈均使用英语。静态文字随场景保存，动态文字由 `QingxiLocalization.Text` 与 `Format` 从 `Assets/Resources/Localization/Translations.json` 同步读取。可在编辑器直接预览英文菜单，也可从任意章节开始 Play。
 
-使用 Unity 官方 **Localization 1.5.13**（`com.unity.localization`）。主菜单右上角的语言下拉菜单提供「简体中文」和「English」，选择后立即刷新文字。首次运行默认英语，后续通过 `Qingxi.Language` 保存并恢复选择。语言在场景间保持一致，不改变调查进度或已有存档。
+修改游戏文案时，编辑 JSON 中的 `english` 字段，保留 `source` 键和 `{0}` 等格式占位符。使用 `Clearbrook / Localization / Import English String Table` 同步 Unity 的英文 String Table，使用 `Clearbrook / Rebuild Illustrated UI` 刷新场景中已保存的界面文字。
 
-`Assets/Localization` 包含 Localization Settings、`zh-Hans` / `en` Locale 和 `Qingxi` String Table Collection。界面、三关任务、地点名称、全部线索、笔记、结论选项及成功/失败反馈都有英文翻译。固定界面文字通过物体上的 `QingxiLocalizedText` 组件绑定 Unity `LocalizedString`；动态文本从同一套官方 String Tables 读取，由 `QingxiLocaleController` 在初始化与语言切换后刷新。
+旧版的 `Qingxi.Language` 偏好不影响显示。原章节标识与 `Qingxi.*` 存档键继续兼容已有的调查、治理和解锁进度。
 
-中文原文作为 String Table 的条目键，关卡定义和存档继续保留固定中文标识。`Translations.json` 保存中英对照，`Clearbrook / Localization / Import Bilingual String Tables` 可重新导入（会覆盖同键的表内翻译）。日常也可在 Unity 的 Localization Tables 窗口直接编辑表；如需保留到后续重新导入，请同时更新 JSON。含 `{0}` 等占位符的条目需在两种语言中保留相同占位符。
+## Windows 运行与构建
 
-Unity 的工具菜单与 Shader 菜单使用 `Clearbrook`，验证构建输出为 `Builds/LocalizationSmoke/Clearbrook.exe`。`Qingxi` 命名空间、脚本和资源路径、本地化表 ID、`Qingxi.*` 存档键，以及 Player Settings 中的原项目存储标识保持稳定，以兼容已有场景绑定与进度。
+解压 `Builds/Clearbrook-Windows-x64.zip`，双击包内的 `Clearbrook.exe`。移动游戏时请保留可执行文件、数据目录与随附的运行库。
 
-`Clearbrook / Localization / Configure Authored Scenes` 为已有四个场景补齐本地化组件与下拉菜单，不重建地图。全量场景重建也会保留双语功能。Addressables 已配置为随 Player Build 自动构建，导出游戏时会一起打包语言资源。
+从源码构建时，在 Unity Hub 为项目使用的编辑器安装 Windows Build Support。在编辑器选择 `Clearbrook / Build Windows x64 Player`，或批处理调用 `-executeMethod Qingxi.Editor.QingxiWindowsBuild.Build`。播放器入口在 `Builds/Clearbrook-Windows-x64/Clearbrook.exe`。
 
 ## 操作与存档
 
@@ -108,13 +110,13 @@ Unity 的工具菜单与 Shader 菜单使用 `Clearbrook`，验证构建输出�
 
 第一、三关没有编号、颜色或碎片到安装位的预设绑定；所有候选碎片同色，依照实际轮廓与落点判断是否匹配。每轮随机打乱五块碎片在材料区的位置，重进关卡保留该排列。第二关继续使用原来的管道编号、旋转与抽水玩法。
 
-不设倒计时或失败惩罚；错误形状、干扰项或错误落点不会消耗材料，可通过「重新摆放」重置本次操作。治理期间锁定角色与调查笔记输入。每次安装或旋转即保存到 `Qingxi.Cleanup.0/1/2`（版本 2 的 JSON），包括缺口中的碎片、材料区排列和管道方向。旧版本 1 存档会保留已安装数量和管道方向，并移除第三关已废弃的支撑要求；Esc /「保存并返回」可退出，菜单显示「继续治理」。重置和切换语言不影响调查结论。
+不设倒计时或失败惩罚；错误形状、干扰项或错误落点不会消耗材料，可通过「重新摆放」重置本次操作。治理期间锁定角色与调查笔记输入。每次安装或旋转即保存到 `Qingxi.Cleanup.0/1/2`（版本 2 的 JSON），包括缺口中的碎片、材料区排列和管道方向。旧版本 1 存档会保留已安装数量和管道方向，并移除第三关已废弃的支撑要求；Esc /「保存并返回」可退出，菜单显示「继续治理」。重置摆放会保留调查结论。
 
 只有三个缺口全部拼好（第二关为四段管道均安装且方向正确）并确认后，才播放简短水流控制/收集动画，记录通关并解锁下一关。反馈说明污染源已控制、后续仍需处理，不表现为水体瞬间恢复。
 
 三关 `GameFlow/Canvas/Cleanup` 下的插画、材料、安装位置、固定管道、按钮和水流均是保存的可编辑场景物体，运行时不创建界面或设备。`CleanupShape` 的纯色矢量图形用于拼图轮廓，`CleanupPuzzle` 保存各关形状与旧存档迁移规则。`Clearbrook / Install or Update Treatment Minigames` 更新这三个面板；`Clearbrook / Update Shape Matching Puzzles (First and Third)` 只更新第一、三关，保留第二关及已有地图、桥梁、玩家与其他 UI。全量场景重建也会接入治理面板。
 
-最终插画是 `Assets/Art/Cleanup/*_simple.png`，由内置 imagegen 生成。按简化要求去掉建筑、植被与装饰细节，以排口、设备和水流为主体；`FlatCleanupUI.mat` 用固定八色色板消除渐变。`cleanup_manifest.json` 保存简化版与初稿的提示词。所有新增界面与反馈共用原生 Unity Localization 中英表。
+治理页使用 `Assets/Art/Cleanup/*_simple.png`。这些插画由内置 imagegen 生成，经过简化和重新配色，以排口、设备和水流为主体。`cleanup_manifest.json` 保存提示词和配色说明。界面与反馈使用同一份英文目录。
 
 ## 编辑器工具与验证
 
@@ -131,7 +133,7 @@ Unity 的工具菜单与 Shader 菜单使用 `Clearbrook`，验证构建输出�
   -logFile '<项目绝对路径>/Logs/polish-checks.log'
 ```
 
-不要添加 `-quit`，验证器会等待 Play Mode 完成后退出。测试覆盖全部双语条目和格式占位符、实际下拉菜单选择、语言保存与恢复选择器、跨语言存档、打开笔记时切换语言、调查预算、四场景跳转、笔记输入锁、失败重试和英文三关通关；治理检查还执行真实拖放事件与 UI 射线检测、形状匹配、两块干扰项在全部缺口均被拒绝、错误落点、材料区乱序保存、旧存档迁移、管道旋转、提前确认阻止、重置、退出菜单续玩、中英切换和完成后解锁。同时比较编辑状态与运行状态的物体数量，确保没有生成或销毁场景结构（Unity 下拉菜单展开时的临时选项由 UGUI 自行管理）。带图形设备运行会在 `Logs` 保存中英文菜单、语言下拉列表、三关地图、笔记、治理和结算截图；加入 `-nographics` 可跳过截图。
+让验证器在 Play Mode 检查结束后自行退出，运行此命令时省略 `-quit`。检查覆盖英文条目与格式占位符、各场景的可见文字、带旧中文偏好启动、旧版调查与治理存档恢复，以及四场景跳转、调查预算、笔记输入锁、错误推理重试和三关通关。治理流程使用真实拖放事件和 UI 射线检测验证安装、干扰项、错误落点、管道旋转、重置、续玩及完成后解锁。检查还会比较编辑与运行状态的物体数量。带图形设备运行时，`Logs` 下会生成英文菜单、地图、笔记、治理和报告截图，`-nographics` 可跳过截图。
 
 验证器备份并恢复涉及的存档键。建议使用隔离副本并修改副本 Product Name，避免影响实际游戏存档。
 

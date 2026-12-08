@@ -19,6 +19,11 @@ namespace Qingxi
         [SerializeField] Text feedback;
         [SerializeField] Text primaryLabel;
         [SerializeField] CleanupFlow flow;
+        static readonly Color EmptySlot = new Color32(193, 177, 125, 50);
+        static readonly Color FilledSlot = new Color32(158, 182, 119, 64);
+        static readonly Color MatchingSlot = new Color32(148, 180, 111, 155);
+        static readonly Color WrongSlot = new Color32(218, 113, 106, 141);
+
         CleanupState state;
         Coroutine finishing;
         string message;
@@ -86,7 +91,7 @@ namespace Qingxi
                 if (installed) placed++;
                 bool correct = installed && (chapter != 1 || state.rotations[i] == TargetRotation(i));
                 if (correct) aligned++;
-                slotImages[i].color = correct ? new Color(.12f,.42f,.35f,.16f) : new Color(.65f,.52f,.30f,.18f);
+                slotImages[i].color = correct ? FilledSlot : EmptySlot;
             }
             progress.text = chapter == 1 ? L.Format("管道 {0} / 4 · 方向正确 {1} / 4", placed, aligned) : chapter == 2 ?
                 L.Format("修补板 {0} / 3", placed) : L.Format("隔板 {0} / 3", placed);
@@ -120,13 +125,13 @@ namespace Qingxi
             if (chapter == 1)
             {
                 for (int i = 0; i < slotImages.Length; i++)
-                    slotImages[i].color = i == index && Near(i,screen,camera) ? new Color(.12f,.42f,.35f,.40f) : new Color(.65f,.52f,.30f,.18f);
+                    slotImages[i].color = i == index && Near(i,screen,camera) ? MatchingSlot : EmptySlot;
                 return;
             }
             for (int i = 0; i < slotImages.Length; i++)
                 slotImages[i].color = Near(i,screen,camera) ?
-                    ShapeFits(index, i) && (InstalledPiece(i) < 0 || InstalledPiece(i) == index) ? new Color(.12f,.42f,.35f,.40f) : new Color(.65f,.29f,.22f,.32f) :
-                    new Color(.65f,.52f,.30f,.18f);
+                    ShapeFits(index, i) && (InstalledPiece(i) < 0 || InstalledPiece(i) == index) ? MatchingSlot : WrongSlot :
+                    EmptySlot;
         }
         public bool Drop(int index, Vector2 screen, Camera camera)
         {

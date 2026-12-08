@@ -31,7 +31,7 @@ namespace Qingxi
             if (!CleanupSave.TryLoad(caseIndex, out var saved)) return false;
             resultCorrect = true;
             selectedSuspect = session.Case.TruthIndex;
-            resultStrip.color = resultTitle.color = Ok;
+            resultStrip.color = resultTitle.color = MeadowInk;
             cleanupGame.Begin(saved);
             Show(Phase.Cleanup, false);
             return true;
